@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+# Topic folders start with digits, so they are not Python packages.
+# pytest's default "prepend" import mode puts each test file's folder on sys.path,
+# which lets a test do `from hashmap import HashMap` from inside its own folder.
+pythonpath = ["."]
+norecursedirs = ["_template", ".venv", ".git", "__pycache__", ".hypothesis", ".pytest_cache", "*.egg", "build", "dist"]
+addopts = "-q"
